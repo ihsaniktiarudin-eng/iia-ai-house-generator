@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI House Generator | IIA Global Engineering</title>
+<style>
+:root{--navy:#061a35;--blue:#0098e5;--cyan:#35c8e8;--light:#f4f8fc;--muted:#667085;--green:#25d366;--gold:#d7a63d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:#f4f8fc;color:#172033;line-height:1.6}
+a{text-decoration:none;color:inherit}
+.topbar{background:#020b16;color:white;padding:10px 6%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+header{background:white;box-shadow:0 4px 22px rgba(6,26,53,.12);padding:12px 6%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+.brand{display:flex;align-items:center;gap:12px}.brand img{height:58px}.brand h1{font-size:18px;color:var(--navy)}.brand p{font-size:13px;color:var(--muted)}
+.hero{padding:80px 6%;background:linear-gradient(90deg,rgba(2,11,22,.94),rgba(6,26,53,.78),rgba(0,152,229,.18)),url('ai-house-hero.jpg') center/cover;color:#fff}
+.hero h2{font-size:54px;line-height:1.05;text-transform:uppercase}.hero h2 span{color:var(--cyan)}.hero p{max-width:850px;margin-top:16px;color:#eef7ff;font-size:18px}
+section{padding:60px 6%}.title{text-align:center;margin-bottom:30px}.title small{color:var(--blue);font-weight:900;text-transform:uppercase}.title h2{font-size:36px;color:var(--navy);text-transform:uppercase}.title p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:25px;max-width:1280px;margin:auto}.card{background:white;border:1px solid #e6edf5;border-radius:26px;padding:28px;box-shadow:0 14px 34px rgba(6,26,53,.09)}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.field{margin-bottom:14px}.field label{font-weight:900;color:var(--navy);display:block;margin-bottom:6px}input,select{width:100%;padding:14px;border:1px solid #d8e2ee;border-radius:12px;font-size:15px}
+.checks{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.check{background:#f8fbff;border:1px solid #e6edf5;border-radius:13px;padding:11px;font-weight:800}
+.btn{border:0;cursor:pointer;background:linear-gradient(135deg,var(--blue),#0058c7);color:white;padding:14px 20px;border-radius:12px;font-weight:900;box-shadow:0 12px 28px rgba(0,152,229,.25)}.btn.green{background:var(--green)}.btn.dark{background:#061a35}
+.result-top{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:15px 0}.resultbox{background:#f8fbff;border:1px solid #e6edf5;border-radius:15px;padding:15px;text-align:center}.resultbox strong{display:block;color:var(--blue);font-size:21px}.resultbox span{font-size:12px;color:var(--muted);font-weight:900}
+.preview{border-radius:20px;background:#dbeafe;min-height:420px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #e6edf5}.preview img{width:100%;height:100%;object-fit:cover}.loading{padding:30px;text-align:center;color:var(--navy);font-weight:900}
+.cost-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}.cost{background:#fff;border:1px solid #e6edf5;border-radius:18px;padding:18px;text-align:center}.cost h3{color:var(--navy)}.cost strong{display:block;color:var(--blue);font-size:24px;margin:8px 0}
+.proposal{background:linear-gradient(135deg,#061a35,#0058c7);color:white;border-radius:22px;padding:22px;margin-top:18px}.proposal p{color:#eaf6ff;margin-top:8px;white-space:pre-line}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+footer{background:#020b16;color:#cbd5e1;text-align:center;padding:35px 6%}.whatsapp{position:fixed;right:18px;bottom:20px;background:var(--green);color:#fff;padding:14px 18px;border-radius:40px;font-weight:900;box-shadow:0 12px 30px rgba(0,0,0,.25);z-index:100}
+@media(max-width:900px){.grid,.result-top,.cost-grid{grid-template-columns:1fr}.form-grid,.checks{grid-template-columns:1fr}.hero h2{font-size:34px}}
+</style>
+</head>
+<body>
+<div class="topbar"><span>☎ 016-4894908</span><span>✉ ihsan.iktiarudin@iiaglobalengineering.my</span><span>🌐 iiaglobalengineering.my</span></div>
+<header><a class="brand" href="/"><img src="/logo.jpg" alt="IIA Logo"><div><h1>IIA Global Engineering (M) Sdn. Bhd.</h1><p>AI House Generator • Design & Build</p></div></a></header>
+
+<section class="hero">
+  <h2>AI House <span>Recommendation System</span></h2>
+  <p>Pelanggan isi ciri-ciri rumah, sistem akan jana cadangan design, anggaran built-up, kos pembinaan, proposal dan 3D preview rumah.</p>
+</section>
+
+<section id="app">
+<div class="title"><small>Version 2</small><h2>Generate 3D Preview Rumah</h2><p>Sambung dengan OpenAI API melalui backend server.</p></div>
+<div class="grid">
+  <div class="card">
+    <div class="form-grid">
+      <div class="field"><label>Nama Pelanggan</label><input id="name" placeholder="Contoh: Encik Ahmad"></div>
+      <div class="field"><label>No Telefon</label><input id="phone" placeholder="0123456789"></div>
+      <div class="field"><label>Konsep Rumah</label><select id="concept"><option>Modern Bungalow</option><option>Modern Tropical</option><option>Minimalist</option><option>Contemporary</option><option>Modern Classic</option></select></div>
+      <div class="field"><label>Kemasan</label><select id="finish"><option>Standard</option><option>Premium</option><option>Luxury</option></select></div>
+      <div class="field"><label>Bilik Tidur</label><input type="number" id="bedroom" value="4"></div>
+      <div class="field"><label>Bilik Air</label><input type="number" id="bathroom" value="3"></div>
+      <div class="field"><label>Porch Kereta</label><input type="number" id="porch" value="1"></div>
+      <div class="field"><label>Bajet Sasaran RM</label><input type="number" id="budget" value="350000"></div>
+    </div>
+    <div class="field">
+      <label>Ruang Tambahan</label>
+      <div class="checks">
+        <label class="check"><input type="checkbox" id="wardrobe" checked> Walk-in Wardrobe</label>
+        <label class="check"><input type="checkbox" id="wet" checked> Dapur Basah</label>
+        <label class="check"><input type="checkbox" id="dry" checked> Dapur Kering</label>
+        <label class="check"><input type="checkbox" id="laundry" checked> Laundry / Utility</label>
+      </div>
+    </div>
+    <button class="btn" onclick="generate()">Generate 3D Preview</button>
+  </div>
+
+  <div class="card">
+    <h2 style="color:var(--navy)">Cadangan Rumah IIA</h2>
+    <div class="result-top">
+      <div class="resultbox"><strong id="builtup">-</strong><span>Built-up</span></div>
+      <div class="resultbox"><strong id="recPackage">-</strong><span>Pakej</span></div>
+      <div class="resultbox"><strong id="match">-</strong><span>Budget Match</span></div>
+      <div class="resultbox"><strong id="layout">-</strong><span>Layout</span></div>
+    </div>
+    <div class="preview" id="preview"><div class="loading">3D preview akan keluar di sini</div></div>
+    <div class="cost-grid">
+      <div class="cost"><h3>Silver</h3><strong id="silver">RM0</strong><p>RM165/ft²</p></div>
+      <div class="cost"><h3>Gold</h3><strong id="gold">RM0</strong><p>RM195/ft²</p></div>
+      <div class="cost"><h3>Platinum</h3><strong id="platinum">RM0</strong><p>RM220/ft²</p></div>
+    </div>
+    <div class="proposal">
+      <h3>Ringkasan Proposal</h3>
+      <p id="proposalText">Tekan Generate untuk hasilkan cadangan.</p>
+      <div class="actions">
+        <button class="btn gold" onclick="downloadPDF()">Download Proposal PDF</button>
+        <a class="btn green" id="wa" target="_blank">WhatsApp Lead</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<footer>© 2026 IIA Global Engineering (M) Sdn. Bhd.</footer>
+<a class="whatsapp" href="https://wa.me/60164894908" target="_blank">WhatsApp</a>
+
+<script>
+let lastResult = null;
+function money(n){return 'RM' + Number(n||0).toLocaleString('en-MY',{maximumFractionDigits:0});}
+function getForm(){
+  return {
+    name:document.getElementById('name').value,
+    phone:document.getElementById('phone').value,
+    concept:document.getElementById('concept').value,
+    finish:document.getElementById('finish').value,
+    bedroom:Number(document.getElementById('bedroom').value||0),
+    bathroom:Number(document.getElementById('bathroom').value||0),
+    porch:Number(document.getElementById('porch').value||0),
+    budget:Number(document.getElementById('budget').value||0),
+    wardrobe:document.getElementById('wardrobe').checked,
+    wet:document.getElementById('wet').checked,
+    dry:document.getElementById('dry').checked,
+    laundry:document.getElementById('laundry').checked
+  };
+}
+async function generate(){
+  const data = getForm();
+  document.getElementById('preview').innerHTML = '<div class="loading">Sedang generate 3D preview rumah...</div>';
+  const res = await fetch('/api/generate-house', {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(data)
+  });
+  const out = await res.json();
+  if(!res.ok){
+    document.getElementById('preview').innerHTML = '<div class="loading">Error: '+(out.error||'API gagal')+'</div>';
+    return;
+  }
+  lastResult = out;
+  document.getElementById('builtup').innerText = out.builtup.toLocaleString('en-MY')+' ft²';
+  document.getElementById('recPackage').innerText = out.recommendedPackage;
+  document.getElementById('match').innerText = out.budgetMatch+'%';
+  document.getElementById('layout').innerText = data.bedroom+'R'+data.bathroom+'B';
+  document.getElementById('silver').innerText = money(out.costs.silver);
+  document.getElementById('gold').innerText = money(out.costs.gold);
+  document.getElementById('platinum').innerText = money(out.costs.platinum);
+  document.getElementById('proposalText').innerText = out.proposalText;
+  if(out.imageUrl){
+    document.getElementById('preview').innerHTML = '<img src="'+out.imageUrl+'" alt="3D Preview Rumah">';
+  } else {
+    document.getElementById('preview').innerHTML = '<div class="loading">Preview image tidak diterima. Semak API key / billing.</div>';
+  }
+  document.getElementById('wa').href = 'https://wa.me/60164894908?text=' + encodeURIComponent(out.whatsappText);
+}
+async function downloadPDF(){
+  if(!lastResult){alert('Generate cadangan dahulu.');return;}
+  const res = await fetch('/api/proposal-pdf', {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(lastResult)
+  });
+  const blob = await res.blob();
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'IIA_AI_House_Proposal.pdf';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+</script>
+</body>
+</html>
